@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ActivityTable from "./components/ActivityTable";
-import StatCard from "./components/StatCard";
+import StatCard from "./components/Statcard";
 import RecentProject from "./components/RecentProject";
 import "./App.css";
 

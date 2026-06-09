@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ActivityTable from "./components/ActivityTable";
-import StatCard from "./components/Statcard";
+import Statcard from "./components/Statcard";
 import RecentProject from "./components/RecentProject";
 import "./App.css";
 
@@ -20,10 +20,10 @@ function App() {
   <p>You completed 3 tasks today and revenue increased by 12% this month.</p>
 </div>
           <div className="stats-container">
-            <StatCard title="Total Users" value="1250" />
-            <StatCard title="Revenue" value="₹45,000" />
-            <StatCard title="Growth" value="+12%" />
-            <StatCard title="Team Members" value="13" />
+            <Statcard title="Total Users" value="1250" />
+            <Statcard title="Revenue" value="₹45,000" />
+            <Statcard title="Growth" value="+12%" />
+            <Statcard title="Team Members" value="13" />
           </div>
 
           <div className="middle-section">

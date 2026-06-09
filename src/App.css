@@ -1,0 +1,236 @@
+/* ==========================================
+   1. GLOBAL & BASE STYLES
+   ========================================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Times New Roman", serif;
+  background: rgb(109, 119, 139);
+}
+
+h1, h2 {
+  font-weight: 600;
+}
+
+p {
+  font-weight: 400;
+}
+
+/* ==========================================
+   2. LAYOUT STRUCTURE
+   ========================================== */
+.dashboard-layout {
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  box-sizing: border-box; /* Crucial to prevent padding overflow */
+  overflow-x: hidden;    /* Safety guard for layout */
+}
+
+.middle-section {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* ==========================================
+   3. COMPONENTS
+   ========================================== */
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-section img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: #1f2937;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar p {
+  margin: 20px 0;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar p:hover {
+  background-color: #374151;
+}
+
+/* Welcome Banner */
+.welcome-card {
+  background: linear-gradient(135deg, rgb(194, 208, 235), rgb(216, 226, 238));
+  color: rgb(0, 0, 0);
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.welcome-card h2 {
+  margin-bottom: 10px;
+}
+
+.welcome-card p {
+  color: #555;
+}
+
+/* Metrics & Statistics Grid */
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+  border-left: 5px solid #0a1f4d;
+  background: rgb(219, 226, 241);
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  font-weight: 500;
+}
+
+.card:nth-child(1),
+.card:nth-child(2),
+.card:nth-child(3),
+.card:nth-child(4) {
+  border-top: 3px solid rgb(10, 13, 63);
+}
+
+/* Recent Activity Table Container */
+.table-container {
+  flex: 4;
+  background: rgb(219, 226, 241);
+  padding: 20px; /* Enhanced internal sizing consistency */
+}
+
+.activity-table {
+  font-size: 25px;
+}
+
+table {
+  font-size: 16px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  font-size: 20px;
+  text-align: left;
+  padding: 10px;
+} 
+
+td {
+  font-size: 18px;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgb(109, 119, 139); /* Adjusted border for high-readability contrast */
+}
+
+/* Recent Projects Side-Panel */
+.projects-container {
+  flex: 2;
+  min-width: 280px; /* Reduced from 400px so it perfectly sits inside mobile displays */
+  background: rgb(219, 226, 241);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.project-item {
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.project-item h4 {
+  font-size: 22px;
+}
+
+.project-item p {
+  font-size: 16px;
+}
+
+/* Unified Curve Borders Utility styling rules */
+.card,
+.projects-container,
+.table-container,
+.welcome-card {
+  border-radius: 18px;
+  box-sizing: border-box; /* Standard safety block against padding scaling bugs */
+}
+
+/* ==========================================
+   4. RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================== */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto; /* Drops down nicely on top or base of content without consuming vertical viewport spaces */
+    padding: 15px;
+  }
+
+  .main-content {
+    padding: 15px; /* Pulls elements wider for smaller resolution display structures */
+  }
+
+  .stats-container {
+    flex-direction: column;
+  }
+
+  .card {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .middle-section {
+    display: flex; /* Forces initialization context explicitly */
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .table-container,
+  .projects-container {
+    width: 100%;
+    min-width: 100%; /* Resets dynamic standard minimum sizing limits explicitly on narrow screen formats */
+  }
+}

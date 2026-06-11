@@ -1,35 +1,53 @@
-import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
-import ActivityTable from "./components/ActivityTable";
-import StatCard from "./components/StatCard"; // 👈 Changed lowercase 'c' to capital 'C'
+import Navbar from "./components/Navbar";
+import StatCard from "./components/StatCard";
+import AnalyticsChart from "./components/AnalyticsChart";
 import RecentProject from "./components/RecentProject";
-import "./App.css";
+import ActivityTable from "./components/ActivityTable";
+import MiniPieCard from "./components/MiniPieCard";
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    // Changed flex to flex-col on mobile, md:flex-row on desktop
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col md:flex-row font-sans antialiased">
+      <Sidebar />
 
-      <div className="dashboard-layout">
-        <Sidebar />
-
-        <div className="main-content">
-          <h1>Dashboard Overview</h1>
-          <div className="welcome-card">
-            <h4>👋 Welcome Back, Rohit!</h4>
-            <p>You completed 3 tasks today and revenue increased by 12% this month.</p>
+      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+        <Navbar />
+        
+        {/* Adjusted padding: smaller on mobile (p-4), generous on desktop (md:p-8) */}
+        <div className="p-4 md:p-8 space-y-6 md:space-y-8 max-w-7xl w-full mx-auto">
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">Dashboard Overview</h1>
+            <p className="text-xs md:text-sm text-slate-400 mt-1">Welcome back, Rohit Sharma...!</p>
           </div>
-          <div className="stats-container">
-            {/* 👇 Update the component tags here to match the capital 'C' */}
-            <StatCard title="Total Users" value="1250" />
-            <StatCard title="Revenue" value="₹45,000" />
-            <StatCard title="Growth" value="+12%" />
-            <StatCard title="Team Members" value="13" />
+          
+          {/* Stats Grid: 1 column on mobile, 2 on tablets, 4 on desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <StatCard title="Total Users" value="1,250" change="+12%" isPositive={true} />
+            <StatCard title="Revenue" value="₹45,000" change="+8.4%" isPositive={true} />
+            <StatCard title="Growth" value="+12%" change="+1.2%" isPositive={true} />
+            <StatCard title="Team Members" value="13" change="0" isPositive={true} />
           </div>
 
-          <div className="middle-section">
-            <ActivityTable />
-            <RecentProject />
+          {/* Charts Row: Stacks on mobile, splits on large screens */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2">
+              <AnalyticsChart />
+            </div>
+            <div className="lg:col-span-1">
+              <RecentProject/>
+            </div>
+          </div>
+
+          {/* Bottom Row: Stacks on mobile, splits on large screens */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
+            <div className="lg:col-span-2">
+              <ActivityTable />
+            </div>
+            <div className="lg:col-span-1">
+              <MiniPieCard />
+            </div>
           </div>
         </div>
       </div>
